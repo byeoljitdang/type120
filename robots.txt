@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://byeoljitdang.com/sitemap.xml
+
+#DaumWebMasterTool:8b62b64c2bf8eaddba893930ad482e1dffff91d56ee85c9fed16360534605c75:i3Hu0ijEVrd9Rc8kwQ372g==
