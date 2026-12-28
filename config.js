@@ -1,4 +1,4 @@
-/* 별짓당 성격유형 120 — 배포 설정 (마스터: src/config.js)
+/* 별짓당 MBTI식 성격유형 120 — 배포 설정 (마스터: src/config.js)
    ─────────────────────────────────────────────────────────────
    build.py 가 이 파일에서 두 가지를 만듭니다.
      · 루트 config.js  → 프로덕션 (테스트 키 없음)
@@ -20,7 +20,6 @@ window.BYJ_CONFIG = {
   LICENSE_STORAGE_KEY: "byj_mbti_solo_v1",
 
   PRICE_NOW_KR: 9900,
-  PRICE_NOW_USD: "7.99",
   PRICE_NOTE: "런칭 종료일은 확정 전이며, 종료 시 상품 페이지에 미리 안내합니다.",
 
   SHARE_URL: "https://byeoljitdang.github.io/type120/",
