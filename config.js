@@ -22,7 +22,7 @@ window.BYJ_CONFIG = {
   PRICE_NOW_KR: 9900,
   PRICE_NOTE: "런칭 종료일은 확정 전이며, 종료 시 상품 페이지에 미리 안내합니다.",
 
-  SHARE_URL: "https://byeoljitdang.github.io/type120/",
+  SHARE_URL: "https://byeoljitdang.com/",
 
   CONTACT_EMAIL: "elijah.ignis@gmail.com",
   FREE_TOP_FACETS: 2
