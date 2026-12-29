@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Byeoljitdang Type 120 · Starter Guide (EN)</title>
+<style>
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; src: url("../fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; src: url("../fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; src: url("../fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-style: normal; src: url("../fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #F8F5EE; }
+body { font-family: Pretendard, system-ui, -apple-system, sans-serif; color: #12352B; overflow-wrap: break-word; }
+.page { width: 210mm; height: 297mm; padding: 0; background: #F8F5EE; position: relative; overflow: hidden; }
+
+.top { background: #12352B; color: #F8F5EE; padding: 10.5mm 14mm 9mm; position: relative; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm; background: #E09F3E; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; font-size: 8.6pt; font-weight: 700; color: rgba(248,245,238,0.82); }
+.brand { display: flex; align-items: center; gap: 6px; font-size: 11pt; font-weight: 800; color: #F8F5EE; }
+.brand span { color: #EAB354; font-size: 7.6pt; letter-spacing: 0.16em; font-weight: 700; margin-left: 4px; }
+.top h1 { margin: 4mm 0 0; font-size: 20pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.top h1 em { font-style: normal; color: #EAB354; }
+.top p { margin: 2.2mm 0 0; font-size: 9.4pt; line-height: 1.55; color: rgba(248,245,238,0.88); max-width: 155mm; }
+
+.body { padding: 6.4mm 14mm 0; }
+.sec-k { font-size: 8.8pt; font-weight: 800; color: #8E5B10; letter-spacing: 0.06em; margin: 0; }
+
+.steps { margin-top: 3.4mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+.step { background: #FFFFFF; border: 1px solid rgba(18,53,43,0.16); border-radius: 4mm; padding: 4mm 4.2mm 3.8mm; }
+.step-num { width: 8.2mm; height: 8.2mm; border-radius: 50%; background: #12352B; color: #F8F5EE; display: inline-grid; place-items: center; font-size: 10.5pt; font-weight: 800; }
+.step h3 { margin: 2.6mm 0 0; font-size: 11pt; font-weight: 800; line-height: 1.3; }
+.step p { margin: 1.8mm 0 0; font-size: 8.8pt; line-height: 1.56; color: rgba(18,53,43,0.84); }
+.step .hint { margin-top: 1.8mm; font-size: 8.2pt; font-weight: 700; color: #8E5B10; line-height: 1.5; }
+.link-pill { display: inline-block; margin-top: 2.2mm; border: 1.3px solid #E09F3E; background: rgba(224,159,62,0.16); border-radius: 2.2mm; padding: 1.7mm 2.6mm; font-size: 9.4pt; font-weight: 800; color: #12352B; letter-spacing: 0.01em; text-decoration: none; line-height: 1.35; word-break: break-all; }
+.link-pill .u { color: #8E5B10; }
+.kb-step { display: flex; align-items: flex-start; gap: 1.8mm; margin: 0 0 1.4mm; }
+.kb-step:last-child { margin-bottom: 0; }
+.kb-n { flex: 0 0 auto; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: #EAB354; color: #12352B; font-size: 7.6pt; font-weight: 800; display: inline-grid; place-items: center; margin-top: 0.25mm; }
+.kb-s { flex: 1 1 auto; }
+
+.keybox { margin-top: 4.4mm; background: #12352B; color: #F8F5EE; border-radius: 4mm; padding: 4mm 5mm 3.8mm; display: flex; align-items: center; gap: 5mm; }
+.keybox .kb-l { flex: 0 0 44mm; }
+.keybox .kb-k { font-size: 8.2pt; font-weight: 800; color: #EAB354; letter-spacing: 0.06em; }
+.keybox .kb-t { margin-top: 1.6mm; font-size: 12.2pt; font-weight: 800; }
+.keybox .kb-r { flex: 1 1 auto; font-size: 8.4pt; line-height: 1.54; color: rgba(248,245,238,0.88); }
+.keybox .kb-r b { color: #EAB354; font-weight: 800; }
+
+.policy { margin-top: 4.4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm; }
+.pol { background: #FFFFFF; border: 1px solid rgba(18,53,43,0.16); border-radius: 3.4mm; padding: 3.4mm 4.2mm 3.2mm; }
+.pol h4 { margin: 0; font-size: 10pt; font-weight: 800; color: #8E5B10; }
+.pol p { margin: 1.3mm 0 0; font-size: 8.4pt; line-height: 1.54; color: rgba(18,53,43,0.84); }
+
+.tiny { margin-top: 3.4mm; display: flex; align-items: flex-start; gap: 3.4mm; font-size: 8.1pt; line-height: 1.5; color: rgba(18,53,43,0.72); }
+.tiny .dot { flex: 0 0 auto; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #E09F3E; margin-top: 1.9mm; }
+.tiny b { color: #12352B; font-weight: 800; }
+
+.foot { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; border-top: 1px solid rgba(18,53,43,0.18); padding-top: 2.4mm; display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; font-size: 8pt; color: rgba(18,53,43,0.68); }
+.foot b { color: #12352B; font-weight: 800; font-size: 8.6pt; }
+.foot .mail { font-weight: 700; color: #8E5B10; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="brand-row">
+      <div class="brand">★ Byeoljitdang <span>TYPE 120</span></div>
+      <div>Byeoljitdang Type 120 · SOLO Starter Guide (EN)</div>
+    </div>
+    <h1>Thank you. <em>Three steps</em> and your report opens.</h1>
+    <p>Keep this one page beside you: open the link → start the 3-minute test → enter your license key and save the PDF. A four-axis profile inspired by the MBTI-style framework, developed by Byeoljitdang. Not an official MBTI® assessment.</p>
+  </div>
+
+  <div class="body">
+    <p class="sec-k">HOW TO USE IT · 3 STEPS</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Open the test link</h3>
+        <p>Open the address below in your phone or computer browser. No app to install, no sign-in needed.</p>
+        <a class="link-pill" href="https://byeoljitdang.com/en/"><span class="u">byeoljitdang.com/en/</span></a>
+        <div class="hint">Tapping the link opens it right away. Answers and results stay only in this browser.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Start with the 3-minute test</h3>
+        <p>Start with the <b>Quick Test</b>, 40 items (about 3 min). After the result, answer <b>80 more</b> to continue to the <b>Full Profile</b>, 120 items (about 9 min). The 40 answers you gave stay as they are.</p>
+        <div class="hint">Progress saves as you go, so you can stop and pick up again. The type, four axis % and the Work theme (5 cards) are free.</div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Enter the key and save the PDF</h3>
+        <p>In the <b>license key</b> field below the results, enter your key and press <b>[Unlock]</b>. Then press <b>[Save A4 PDF report]</b> and choose <b>'Save as PDF'</b> in the print dialog.</p>
+        <div class="hint">Turn on background graphics so the cover and bars are saved.</div>
+      </div>
+    </div>
+
+    <div class="keybox">
+      <div class="kb-l">
+        <div class="kb-k">LICENSE KEY</div>
+        <div class="kb-t">Your license key</div>
+      </div>
+      <div class="kb-r">
+        <div class="kb-step"><span class="kb-n">1</span><span class="kb-s">Copy the key (XXXX-XXXX-XXXX-XXXX) from the <b>License key</b> block in your Gumroad <b>receipt email</b> or in the <b>Content</b> tab after purchase.</span></div>
+        <div class="kb-step"><span class="kb-n">2</span><span class="kb-s">Paste it into the <b>license key</b> field below the results and press <b>[Unlock]</b>. Once entered, it is saved in this browser and opens by itself next time.</span></div>
+        <div class="kb-step"><span class="kb-n">3</span><span class="kb-s">One key activates up to <b>3 devices</b>. If it won't open past the limit, email <b>elijah.ignis@gmail.com</b> with your order number and we'll help.</span></div>
+      </div>
+    </div>
+
+    <div class="policy">
+      <div class="pol">
+        <h4>Refunds · if the key won't open</h4>
+        <p>As a digital product, there are no refunds after purchase (No refunds allowed). Take the free test first to see the free section. If the key won't open or you received the wrong key, email elijah.ignis@gmail.com and we'll check.</p>
+      </div>
+      <div class="pol">
+        <h4>Updates · no second payment</h4>
+        <p>SOLO is <b>$7.99</b>, one-time purchase · no subscription · <b>keep the current version for life + 2027 updates included</b>. New themes and readings appear at the same address with nothing more to pay. This PDF is a guide only; save your report from the result screen.</p>
+      </div>
+    </div>
+
+    <div class="tiny">
+      <span class="dot"></span>
+      <div><b>Keep your key</b> Don't delete the license key from your receipt email. <b>If you switch browsers or devices</b>, enter the same key again. Your answers are stored only in this browser and are never sent to a server; the key is sent to Gumroad only when verified.</div>
+    </div>
+
+    <div class="tiny">
+      <span class="dot"></span>
+      <div><b>Notice</b> Not an official MBTI® assessment. MBTI® and Myers-Briggs® are registered trademarks of The Myers-Briggs Company. The questions were developed by Byeoljitdang. This test is a reference for understanding yourself, not a diagnosis.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>Byeoljitdang · Type 120</b> · SOLO Starter Guide (EN)</div>
+    <div>Contact <span class="mail">elijah.ignis@gmail.com</span> · byeoljitdang.gumroad.com</div>
+  </div>
+</div>
+</body>
+</html>
