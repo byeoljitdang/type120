@@ -464,6 +464,17 @@ body {
 .lang-sw:hover, .lang-sw:focus-visible { color: var(--gold); border-color: var(--gold-soft); }
 .brand-solo:not(.gone) + .lang-sw { margin-left: 2px; }
 
+/* ── 비강제 언어 안내 바 — 초기 HTML은 display:none, JS가 조건에 맞을 때만 .on 부여 ── */
+.lang-bar { display: none; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 8px 40px 8px 12px; background: #12352B; color: rgba(248, 245, 238, 0.86); border-bottom: 1px solid rgba(224, 159, 62, 0.35); font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-align: center; position: relative; }
+.lang-bar.on { display: flex; }
+.lang-bar-msg { white-space: nowrap; }
+.lang-bar-go { color: #EAB354; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(234, 179, 84, 0.55); text-underline-offset: 2px; white-space: nowrap; }
+.lang-bar-go:hover, .lang-bar-go:focus-visible { color: #F8F5EE; text-decoration-color: currentColor; }
+.lang-bar-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; padding: 0; border: 1px solid rgba(248, 245, 238, 0.22); border-radius: 999px; background: transparent; color: rgba(248, 245, 238, 0.78); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.lang-bar-x:hover, .lang-bar-x:focus-visible { color: #F8F5EE; border-color: rgba(234, 179, 84, 0.7); }
+@media (prefers-color-scheme: dark) { .lang-bar { background: #143B30; } }
+@media (max-width: 360px) { .lang-bar { font-size: 11.5px; gap: 5px; padding-left: 8px; padding-right: 36px; } .lang-bar-x { width: 28px; height: 28px; right: 4px; } }
+
 /* ── 시작 CTA (단일 버튼 + 정밀 검사 보조 링크) ── */
 .cta-box { margin-top: 22px; }
 .cta-primary { margin-top: 0; }
@@ -592,7 +603,7 @@ body {
 @media print {
   @page { size: A4 portrait; margin: 0; }
   html, body { margin: 0 !important; padding: 0 !important; background: #F8F5EE !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wrap, .modal, .toast, #saveCanvas { display: none !important; }
+  .wrap, .modal, .toast, #saveCanvas, .lang-bar { display: none !important; }
   #printView { display: block !important; color: #12352B; font-family: Pretendard, system-ui, -apple-system, sans-serif; font-size: 10pt; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* ── 표지 (p.1) ── */
@@ -691,6 +702,12 @@ body {
 </style>
 </head>
 <body>
+<!-- 비강제 언어 안내 바 — 기본 숨김. JS가 외국어 브라우저·봇 아님·닫은 적 없음일 때만 .on을 붙인다. 리다이렉트 없음 -->
+<div class="lang-bar" id="langBar" role="region" aria-label="Language">
+  <span class="lang-bar-msg">English version available ·</span>
+  <a class="lang-bar-go" href="/en/" hreflang="en" lang="en">Switch to English →</a>
+  <button type="button" class="lang-bar-x" id="langBarClose" aria-label="Dismiss language notice">×</button>
+</div>
 <div class="wrap">
 
   <!-- ══ 시작 ══ -->
@@ -2358,6 +2375,36 @@ body {
     saveImage: saveImage,
     isUnlocked: isUnlockedNow
   };
+
+  /* ── 비강제 언어 안내 바 ──
+     크롤러·한국어 방문자에게는 레이아웃 변화 0(HTML은 display:none, 조건 만족 시에만 .on).
+     강제 리다이렉트 없음 — 사용자가 링크를 눌렀을 때만 이동한다. */
+  (function () {
+    var bar = document.getElementById("langBar");
+    if (!bar) return;
+    if (/bot|crawl|spider|googlebot|bingbot|yandex|duckduck|baidu|yeti|daumoa|naverbot/i.test(navigator.userAgent || "")) return;
+    var isKo = document.documentElement.lang === "ko";
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    var koUser = /^ko($|[-_])/i.test(lang);
+    if (isKo ? koUser : !koUser) return;
+    var key = isKo ? "byj_lang_bar_dismissed_ko" : "byj_lang_bar_dismissed_en";
+    try { if (localStorage.getItem(key) === "1") return; } catch (e) {}
+    // 같은 도메인에서 언어를 바꿔 들어온 경우엔 안내 바를 띄우지 않는다(방금 고른 언어를 존중)
+    try {
+      var u = new URL(document.referrer);
+      if (/(^|\.)byeoljitdang\.com$/i.test(u.hostname)) {
+        var p = u.pathname;
+        if (isKo && (p === "/en" || p === "/en/" || p === "/en/index.html")) return;
+        if (!isKo && (p === "/" || p === "/index.html")) return;
+      }
+    } catch (e) {}
+    bar.classList.add("on");
+    var x = document.getElementById("langBarClose");
+    if (x) x.addEventListener("click", function () {
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+      bar.classList.remove("on");
+    });
+  })();
 })();
 
 </script>

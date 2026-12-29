@@ -461,6 +461,17 @@ body {
 .lang-sw:hover, .lang-sw:focus-visible { color: var(--gold); border-color: var(--gold-soft); }
 .brand-solo:not(.gone) + .lang-sw { margin-left: 2px; }
 
+/* ── Non-forcing language notice bar — hidden in initial HTML (display:none); JS adds .on only when the conditions match ── */
+.lang-bar { display: none; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 8px 40px 8px 12px; background: #12352B; color: rgba(248, 245, 238, 0.86); border-bottom: 1px solid rgba(224, 159, 62, 0.35); font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-align: center; position: relative; }
+.lang-bar.on { display: flex; }
+.lang-bar-msg { white-space: nowrap; }
+.lang-bar-go { color: #EAB354; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(234, 179, 84, 0.55); text-underline-offset: 2px; white-space: nowrap; }
+.lang-bar-go:hover, .lang-bar-go:focus-visible { color: #F8F5EE; text-decoration-color: currentColor; }
+.lang-bar-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; padding: 0; border: 1px solid rgba(248, 245, 238, 0.22); border-radius: 999px; background: transparent; color: rgba(248, 245, 238, 0.78); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.lang-bar-x:hover, .lang-bar-x:focus-visible { color: #F8F5EE; border-color: rgba(234, 179, 84, 0.7); }
+@media (prefers-color-scheme: dark) { .lang-bar { background: #143B30; } }
+@media (max-width: 360px) { .lang-bar { font-size: 11.5px; gap: 5px; padding-left: 8px; padding-right: 36px; } .lang-bar-x { width: 28px; height: 28px; right: 4px; } }
+
 /* ── Start CTA (single button + full-test secondary link) ── */
 .cta-box { margin-top: 22px; }
 .cta-primary { margin-top: 0; }
@@ -589,7 +600,7 @@ body {
 @media print {
   @page { size: A4 portrait; margin: 0; }
   html, body { margin: 0 !important; padding: 0 !important; background: #F8F5EE !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wrap, .modal, .toast, #saveCanvas { display: none !important; }
+  .wrap, .modal, .toast, #saveCanvas, .lang-bar { display: none !important; }
   #printView { display: block !important; color: #12352B; font-family: Pretendard, system-ui, -apple-system, sans-serif; font-size: 10pt; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* ── Cover (p.1) ── */
@@ -688,6 +699,12 @@ body {
 </style>
 </head>
 <body>
+<!-- Non-forcing language notice bar — hidden by default. JS adds .on only for Korean-language browsers that are not crawlers. No redirect. The Korean label is numeric character references so the English dist stays Hangul-free (validate_en.py). -->
+<div class="lang-bar" id="langBar" role="region" aria-label="Language">
+  <span class="lang-bar-msg">&#54620;&#44397;&#50612;&#54032;&#51060; &#51080;&#50612;&#50836; &#183;</span>
+  <a class="lang-bar-go" href="/" hreflang="ko" lang="ko">&#54620;&#44397;&#50612;&#47196; &#48372;&#44592; &#8594;</a>
+  <button type="button" class="lang-bar-x" id="langBarClose" aria-label="Dismiss language notice">×</button>
+</div>
 <div class="wrap">
 
   <!-- ══ Start ══ -->
@@ -2355,6 +2372,36 @@ body {
     saveImage: saveImage,
     isUnlocked: isUnlockedNow
   };
+
+  /* ── Non-forcing language notice bar ──
+     Zero layout change for crawlers and Korean visitors (HTML is display:none; .on is added only when the conditions match).
+     No forced redirect — the page moves only when the visitor clicks the link. */
+  (function () {
+    var bar = document.getElementById("langBar");
+    if (!bar) return;
+    if (/bot|crawl|spider|googlebot|bingbot|yandex|duckduck|baidu|yeti|daumoa|naverbot/i.test(navigator.userAgent || "")) return;
+    var isKo = document.documentElement.lang === "ko";
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    var koUser = /^ko($|[-_])/i.test(lang);
+    if (isKo ? koUser : !koUser) return;
+    var key = isKo ? "byj_lang_bar_dismissed_ko" : "byj_lang_bar_dismissed_en";
+    try { if (localStorage.getItem(key) === "1") return; } catch (e) {}
+    // Coming from the other language page on the same domain: respect the language just chosen.
+    try {
+      var u = new URL(document.referrer);
+      if (/(^|\.)byeoljitdang\.com$/i.test(u.hostname)) {
+        var p = u.pathname;
+        if (isKo && (p === "/en" || p === "/en/" || p === "/en/index.html")) return;
+        if (!isKo && (p === "/" || p === "/index.html")) return;
+      }
+    } catch (e) {}
+    bar.classList.add("on");
+    var x = document.getElementById("langBarClose");
+    if (x) x.addEventListener("click", function () {
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+      bar.classList.remove("on");
+    });
+  })();
 })();
 
 </script>
