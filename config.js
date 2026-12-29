@@ -13,7 +13,7 @@
 window.BYJ_CONFIG = {
   GUMROAD_PRODUCT_ID: "70EH7cqhy_xjc7465cGOwA==",
   GUMROAD_VERIFY_URL: "https://api.gumroad.com/v2/licenses/verify",
-  GUMROAD_URL: "https://byeoljitdang.gumroad.com/l/personality-120-solo-kr",
+  GUMROAD_URL: "https://byeoljitdang.gumroad.com/l/personality-120-solo-kr?utm_source=type120&utm_medium=app&utm_campaign=mbti120_launch",
 
   
 
